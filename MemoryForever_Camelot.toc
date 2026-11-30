@@ -1,8 +1,8 @@
 ## Interface: 16001
-## Title: Memory Forever |cffffee772.0.0-beta.1|r
+## Title: Memory Forever |cffffee772.0.0-beta.2|r
 ## Notes: Remembers what you do in the world and reminds you of it. By Jacob Rozell, based on Memory by Adriano Castro.
 ## Author: Jacob Rozell
-## Version: 2.0.0-beta.1
+## Version: 2.0.0-beta.2
 ## SavedVariables: MemoryForeverDB, MemoryForeverDB_Backup, MemoryAddon_DataSet, MemoryAddon_Settings
 ## LoadSavedVariablesFirst: 1
 ## IconTexture: Interface\Icons\INV_Misc_Book_09

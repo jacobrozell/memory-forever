@@ -2,6 +2,17 @@
 
 All notable changes to Memory Forever, by Jacob Rozell. Releases follow [semver](https://semver.org/). History from Adriano Castro's Memory, through 1.6.0, is in the `upstream-1.6.0` tag and earlier tags.
 
+## [2.0.0-beta.2] - 2026-11-30
+
+### Fixed
+- Memories work again after Forever's 2026-11-20 hotfix that blanks `GetRealmName()`. Characters are found by GUID under the realm key they already have, or under `Forever` when they are new. `/mem` prints and reminders come back.
+
+### Changed
+- Checked on Forever build 71139 (was 70009). Ships `MemoryForever_Forever.toc` alongside the Camelot TOC.
+
+### Tested
+- Stub suite covers blank `GetRealmName` with an existing GUID under the old realm key.
+
 ## [2.0.0-beta.1] - unreleased
 
 ### Changed

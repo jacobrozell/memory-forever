@@ -1,6 +1,10 @@
 --[[
 Reads and writes the current character's memories. Characters are keyed by
 realm name and player GUID, as in the original addon.
+
+Since the 2026-11-20 Forever hotfix, GetRealmName() returns "". When the client
+gives no realm, we keep using the realm key that already holds this GUID, or
+FALLBACK_REALM for a brand-new character.
 ]]
 local _, ns = ...
 
@@ -8,6 +12,7 @@ local Repository = {}
 ns.Repository = Repository
 
 Repository.CATEGORIES = { 'misc', 'npcs', 'players', 'zones', 'items', 'deaths', 'levels' }
+Repository.FALLBACK_REALM = 'Forever'
 
 local current
 
@@ -17,10 +22,43 @@ end
 Repository.isLeaf = isLeaf
 
 --[[
+Realm string from the client, or nil when blank/hidden (Forever hotfix).
+]]
+function Repository.clientRealm()
+  return ns.Safe.str(ns.Safe.api('GetRealmName'))
+end
+
+--[[
+Finds which saved realm key already holds this GUID.
+]]
+function Repository.findRealmForGuid(guid)
+  if not ns.db or type(ns.db.realms) ~= 'table' or not guid then return nil end
+  for realm, players in pairs(ns.db.realms) do
+    if type(realm) == 'string' and type(players) == 'table' and type(players[guid]) == 'table' then
+      return realm
+    end
+  end
+  return nil
+end
+
+--[[
+Realm key for saving. Prefers the live name, then an existing GUID match, then
+FALLBACK_REALM.
+]]
+function Repository.resolveRealm(guid)
+  local live = Repository.clientRealm()
+  if live then return live end
+  return Repository.findRealmForGuid(guid) or Repository.FALLBACK_REALM
+end
+
+--[[
 Selects (and creates if needed) the character's memory table.
 ]]
 function Repository.bind(realm, guid, name, class)
-  if not ns.db or not realm or not guid then return nil end
+  if not ns.db or not guid then return nil end
+  if not realm or realm == '' then
+    realm = Repository.resolveRealm(guid)
+  end
   local players = ns.db.realms[realm]
   if type(players) ~= 'table' then
     players = {}

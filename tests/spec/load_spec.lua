@@ -15,10 +15,12 @@ describe('Loading through the Forever TOC', function()
     end
   end)
 
-  it('ships a fallback TOC identical to the Camelot TOC and no Retail/Classic TOC', function()
+  it('ships Camelot and Forever TOCs identical to the fallback, and no Retail/Classic TOC', function()
     local a = io.open('MemoryForever_Camelot.toc'):read('*a')
     local b = io.open('MemoryForever.toc'):read('*a')
+    local c = io.open('MemoryForever_Forever.toc'):read('*a')
     H.eq(a, b)
+    H.eq(a, c)
     for _, flavor in ipairs({ 'Mainline', 'Classic', 'Vanilla', 'Cata', 'Mists' }) do
       H.falsy(io.open('MemoryForever_' .. flavor .. '.toc', 'r'), flavor .. ' TOC should not exist')
     end

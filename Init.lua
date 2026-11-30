@@ -21,16 +21,17 @@ local function start()
   ns.DB.init()
   if ns.Client then ns.Client.note(ns.db) end
 
-  local realm = ns.Safe.str(ns.Safe.api('GetRealmName'))
+  -- Forever's 2026-11-20 hotfix blanks GetRealmName. The GUID is enough;
+  -- Repository.resolveRealm keeps the old realm key when one already exists.
   local guid = ns.Safe.unitGUID('player')
-  if not realm or not guid then
+  if not guid then
     ns.print('Could not identify the character. Memories are off for this session.')
     flushNotices()
     return
   end
   local name = ns.Safe.unitName('player')
   local _, class = ns.Safe.api('UnitClass', 'player')
-  ns.Repository.bind(realm, guid, name, class)
+  ns.Repository.bind(ns.Repository.resolveRealm(guid), guid, name, class)
   started = true
 
   guard(function() ns.Trackers.enableAll() end)

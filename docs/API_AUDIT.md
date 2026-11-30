@@ -39,7 +39,7 @@ Verdicts: ✅ works as-is · 🔁 swapped to a modern API · 🧱 redesigned · 
 | `UnitLevel('player')` | Level in memory strings | ✅ | Player data isn't secret |
 | `UnitCanAttack` | – | 🛡 new | Fight filter |
 | `UnitIsUnit`, `IsInRaid`, `GetNumGroupMembers`, `GetNumSubgroupMembers` | Group | ✅ | Proper raid/party unit iteration. Upstream mixed `raidN` and `partyN`. |
-| `GetRealmName` | Character key, player realm | ✅ | Same, with spaces stripped for player keys as before |
+| `GetRealmName` | Character key, player realm | 🧱 | Forever's 2026-11-20 hotfix returns `""`. Characters bind by GUID under the existing realm key, or under `Forever` when new. Other players use name only when realm is blank. |
 | `InCombatLockdown` | Zone change NPC reset | ✅ | Group deferral |
 | `IsInInstance` | – | ✅ new | Picks the chat or loot-window loot path |
 | `CombatLogGetCurrentEventInfo` | Fights | ❌ | Closed |

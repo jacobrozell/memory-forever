@@ -18,7 +18,7 @@ If you want to support Adriano: https://github.com/sponsors/adrianocastro189
 
 If you want to support me: https://buymeacoffee.com/jacobrozelq?status=1
 
-> **Status: 2.0.0-beta.1.** Checked on the live Forever client for load, reload, logout, zones, return pop-ups, open-world loot, item tooltips, vendors, fights, deaths, and the options panel. Dungeons, grouping, level-up screenshots, and quest turn-ins are not confirmed yet. Please report Lua errors (BugSack output) in the issues.
+> **Status: 2.0.0-beta.2.** Checked on Forever build 71139 after the 2026-11-20 blank-`GetRealmName` hotfix. Load, reminders, and character binding work again. Please report Lua errors (BugSack output) in the issues.
 
 ## What it remembers
 
@@ -92,12 +92,13 @@ Forever runs on the modern (Midnight-era) engine with its addon restrictions:
 - **No killer names.** Deaths record where and when, not who. The combat log is closed to addons.
 - **Fights are approximate.** Any attackable NPC you target or focus during combat counts as fought when combat ends. Enemies you never target aren't counted.
 - **Hidden ("secret") values.** In combat and in restricted content, some names and GUIDs are hidden from addons. Memory Forever skips those memories instead of erroring. For example, a tooltip in a dungeon may show nothing.
+- **No realm name.** Since the 2026-11-20 Forever hotfix, `GetRealmName()` is blank. Characters stay keyed by GUID under the realm name they already had, or under `Forever` if they are new.
 - **Dungeon loot** is read from the loot window and your bags, because loot chat is hidden in instances. Items won later by roll are not counted there.
 - Achievements are recorded only if the client has them (`/mem status` shows it).
 
 ## When Forever updates
 
-Memory Forever keeps saving on a build it has not been checked on. The first login after the client build or interface changes says so, and names the build this version was checked on (70009). `/mem status` shows the same any time.
+Memory Forever keeps saving on a build it has not been checked on. The first login after the client build or interface changes says so, and names the build this version was checked on (71139). `/mem status` shows the same any time.
 
 That line is the smoke. After it:
 
@@ -116,7 +117,7 @@ An interface newer than 16001 can mark the addon out of date in the addon list. 
 
 1. Download the release and extract it so the folder is named `MemoryForever`.
 2. Put it in your Forever AddOns folder: `World of Warcraft/_forever_/Interface/AddOns/`.
-3. Log in. You should see `Memory Forever: 2.0.0-beta.1 loaded` in chat.
+3. Log in. You should see `Memory Forever: 2.0.0-beta.2 loaded` in chat.
 
 ### Bringing memories from the original Memory addon
 

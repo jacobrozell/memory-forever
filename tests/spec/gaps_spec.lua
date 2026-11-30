@@ -328,6 +328,46 @@ describe('Client gaps', function()
     H.falsy(ctl.ns.Repository.isReady())
   end)
 
+  it('keeps memories when GetRealmName is blank after the Forever hotfix', function()
+    local first = WoW.start()
+    first.moveTo('Elwynn Forest', 'Goldshire')
+    first.ns.DB.commit()
+    local saved = first.saved()
+    local guid = 'Player-1-00000001'
+    H.truthy(saved.MemoryForeverDB.realms['Forever Realm'][guid])
+
+    local second = WoW.start({
+      saved = saved,
+      configure = function(c)
+        c.realm = ''
+        c.env.GetRealmName = function() return '' end
+        c.env.GetNormalizedRealmName = function() return '' end
+      end,
+    })
+    H.truthy(second.ns.Repository.isReady())
+    H.contains(second.chatText(), 'loaded')
+    H.notContains(second.chatText(), 'Could not identify the character')
+    local kept = second.env.MemoryForeverDB.realms['Forever Realm'][guid]
+    H.eq(kept.zones['Elwynn Forest'].subzones['Goldshire'].visit.x >= 1, true)
+    H.eq(kept.misc.login.x, 2)
+    H.falsy(second.env.MemoryForeverDB.realms['Forever'])
+  end)
+
+  it('uses the Forever realm key for a new character when GetRealmName is blank', function()
+    local ctl = WoW.start({
+      configure = function(c)
+        c.realm = ''
+        c.env.GetRealmName = function() return '' end
+        c.env.GetNormalizedRealmName = function() return '' end
+      end,
+    })
+    H.truthy(ctl.ns.Repository.isReady())
+    local char = ctl.env.MemoryForeverDB.realms['Forever']['Player-1-00000001']
+    H.truthy(char)
+    ctl.moveTo('Westfall', 'Sentinel Hill')
+    H.eq(char.zones['Westfall'].subzones['Sentinel Hill'].visit.x >= 1, true)
+  end)
+
   it('prints a toast in chat when the toast frame cannot be built, and hides it without a fade', function()
     local broken = WoW.start()
     local create = broken.env.CreateFrame

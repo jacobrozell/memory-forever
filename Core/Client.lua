@@ -2,7 +2,7 @@
 The Forever client this copy was checked on, and a one-time note when the
 client build or interface changes.
 
-GetBuildInfo's second return is the build (70009). The fourth is the TOC
+GetBuildInfo's second return is the build (71139). The fourth is the TOC
 interface (16001). Update TESTED_BUILD and the changelog together when a
 smoke on a new build passes.
 ]]
@@ -11,7 +11,7 @@ local _, ns = ...
 local Client = {}
 ns.Client = Client
 
-Client.TESTED_BUILD = '70009'
+Client.TESTED_BUILD = '71139'
 Client.TESTED_INTERFACE = '16001'
 
 local function text(value)
