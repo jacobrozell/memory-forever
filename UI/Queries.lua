@@ -193,7 +193,7 @@ function Queries.here(zone, subZone)
       table.insert(events, { snapshot = snapshot, memory = memory, which = which })
     end
   end
-  for _, category in ipairs({ 'npcs', 'items', 'players', 'misc' }) do
+  for _, category in ipairs({ 'npcs', 'items', 'players', 'misc', 'deaths' }) do
     Repository.walk(category, function(memory)
       consider(memory, memory.first, 'first')
       if memory.x > 1 then consider(memory, memory.last, 'last') end
@@ -235,19 +235,23 @@ function Queries.stats()
   local stats = {
     deaths = Repository.get('misc', { 'others' }, 'die').x,
     zones = 0, subzones = 0, areas = 0, npcs = 0, fights = 0, talks = 0, quests = 0,
-    itemKinds = 0, itemsLooted = 0, players = 0, levels = #Repository.levels(),
+    business = 0, itemKinds = 0, itemsLooted = 0, players = 0, levels = #Repository.levels(),
   }
   local mostVisited, deadliest, mostGrouped
+  local zoneNames = {}
   Repository.walk('zones', function(memory)
     if memory.interaction == 'discover' then stats.areas = stats.areas + 1 end
     if memory.interaction ~= 'visit' then return end
-    if #memory.path == 1 then
-      stats.zones = stats.zones + 1
-    else
-      stats.subzones = stats.subzones + 1
-      if not mostVisited or memory.x > mostVisited.x then mostVisited = memory end
+    if memory.path[1] then zoneNames[memory.path[1]] = true end
+    if #memory.path > 1 then stats.subzones = stats.subzones + 1 end
+    -- on a tie, prefer the more specific place (subzone over zone)
+    if not mostVisited
+      or memory.x > mostVisited.x
+      or (memory.x == mostVisited.x and #memory.path > #mostVisited.path) then
+      mostVisited = memory
     end
   end)
+  for _ in pairs(zoneNames) do stats.zones = stats.zones + 1 end
   Repository.walk('deaths', function(memory)
     if not deadliest or memory.x > deadliest.x then deadliest = memory end
   end)
@@ -257,6 +261,7 @@ function Queries.stats()
     if memory.interaction == 'fight' then stats.fights = stats.fights + memory.x end
     if memory.interaction == 'talk' then stats.talks = stats.talks + memory.x end
     if memory.interaction == 'quest' then stats.quests = stats.quests + memory.x end
+    if memory.interaction == 'business' then stats.business = stats.business + memory.x end
   end)
   for _ in pairs(npcs) do stats.npcs = stats.npcs + 1 end
   local kinds = {}
@@ -279,7 +284,13 @@ function Queries.stats()
   for _ in pairs(people) do stats.players = stats.players + 1 end
 
   if mostVisited then
-    stats.mostVisited = { label = mostVisited.path[3] .. ', ' .. mostVisited.path[1], x = mostVisited.x }
+    local label
+    if #mostVisited.path == 1 then
+      label = mostVisited.path[1]
+    else
+      label = (mostVisited.path[3] or mostVisited.path[1]) .. ', ' .. mostVisited.path[1]
+    end
+    stats.mostVisited = { label = label, x = mostVisited.x }
   end
   if deadliest then
     stats.deadliest = { label = LABELERS.deaths(deadliest), x = deadliest.x }
@@ -305,6 +316,7 @@ function Queries.statsLines()
   if s.mostVisited then add('Most visited place', s.mostVisited.label .. ' (' .. s.mostVisited.x .. ' visits)') end
   add('NPCs met', s.npcs)
   add('Conversations', s.talks)
+  add('Business', s.business or 0)
   add('Quests turned in', s.quests)
   add('Fights', s.fights)
   add('Items looted', s.itemsLooted .. ' (' .. s.itemKinds .. ' different)')

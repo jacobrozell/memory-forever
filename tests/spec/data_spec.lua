@@ -74,6 +74,38 @@ describe('SavedVariables', function()
     H.eq(ctl.char().npcs.Bob.talk.x, 2)
   end)
 
+  it('says when a legacy import is skipped because memories already exist', function()
+    local saved = {
+      MemoryForeverDB = {
+        schemaVersion = 1,
+        realms = { ['Forever Realm'] = { ['Player-1-00000001'] = { npcs = {} } } },
+      },
+      MemoryAddon_DataSet = {
+        Azeroth = { ['Player-9-OLD'] = { npcs = {} } },
+      },
+    }
+    local ctl = WoW.start({ saved = saved })
+    H.contains(ctl.chatText(), 'Skipped importing the original Memory addon')
+    H.eq(ctl.env.MemoryForeverDB.legacyImportSkipped, true)
+    H.eq(ctl.env.MemoryForeverDB.realms.Azeroth, nil)
+  end)
+
+  it('folds a Memory 1.x string level key into the numeric key', function()
+    local ctl = WoW.start({ saved = { MemoryForeverDB = {
+      schemaVersion = 3,
+      realms = { ['Forever Realm'] = { ['Player-1-00000001'] = {
+        levels = { ['11'] = { date = '26-11-01|10|Elwynn Forest|Goldshire|0', zone = 'Elwynn Forest', subZone = 'Goldshire', moment = 0 } },
+        misc = {}, npcs = {}, players = {}, zones = {}, items = {}, deaths = {},
+      } } },
+      settings = {}, moments = {},
+    } } })
+    H.eq(#ctl.ns.Repository.levels(), 1)
+    ctl.event('PLAYER_LEVEL_UP', 11)
+    H.eq(#ctl.ns.Repository.levels(), 1)
+    H.truthy(ctl.char().levels[11])
+    H.eq(ctl.char().levels['11'], nil)
+  end)
+
   it('keeps a Memory 1.x import whose realm and GUID are not this character', function()
     local saved = legacySaved()
     saved.MemoryAddon_DataSet = {

@@ -45,6 +45,7 @@ end
 
 local HELP = {
   { '', 'Open the journal.' },
+  { 'journal', 'Open the journal.' },
   { 'here', 'What happened in this place.' },
   { 'stats', 'Totals: deaths, places, most visited.' },
   { 'moment "label"', 'Set this character\'s moment. Alias: addm.' },
@@ -78,7 +79,9 @@ local handlers = {}
 
 handlers.help = printHelp
 
-handlers.journal = function() ns.Journal.toggle() end
+handlers.journal = function()
+  if not ns.Journal.open() then printHelp() end
+end
 
 handlers.here = function()
   local lines, place = ns.Queries.here()

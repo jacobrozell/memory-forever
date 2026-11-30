@@ -129,6 +129,10 @@ Memory Forever can import the original addon's data **once, into an empty databa
 
 Characters are matched by realm and character GUID, so only characters that exist on Forever with the same GUID will show their old memories.
 
+## Privacy
+
+Memories live in one account-wide plain-text SavedVariables file (`MemoryForever.lua`). Reminders can print co-player names and moment text into your chat. Moments are stored exactly as you type them. Other addons on this account can read `MemoryForeverDB`.
+
 ## Development
 
 No Stormwind Library: the addon is plain Lua 5.1 in a private namespace. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design and [docs/API_AUDIT.md](docs/API_AUDIT.md) for every event and API, with what changed for Forever.

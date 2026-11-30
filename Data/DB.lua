@@ -103,6 +103,11 @@ function DB.importLegacy(db)
   if type(legacyData) ~= 'table' and type(legacySettings) ~= 'table' then return 0 end
 
   if next(db.realms) ~= nil then
+    if not db.legacyImportSkipped then
+      ns.pendingNotices = ns.pendingNotices or {}
+      table.insert(ns.pendingNotices,
+        'Skipped importing the original Memory addon because memories are already saved here.')
+    end
     db.legacyImportSkipped = true
     return 0
   end

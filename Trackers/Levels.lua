@@ -14,9 +14,14 @@ ns.Trackers.register('levels', {
       local level = tonumber(ns.Safe.value(newLevel)) or tonumber(ns.Safe.api('UnitLevel', 'player'))
       if not level then return end
       local char = ns.Repository.char()
-      local existing = char and type(char.levels) == 'table' and char.levels[level]
-      if type(existing) == 'table' and type(existing.date) == 'string' and existing.date ~= '' then
-        return
+      local bag = char and type(char.levels) == 'table' and char.levels
+      if bag then
+        local existing = bag[level] or bag[tostring(level)]
+        if type(existing) == 'table' and type(existing.date) == 'string' and existing.date ~= '' then
+          bag[level] = existing
+          bag[tostring(level)] = nil
+          return
+        end
       end
       local snapshot = ns.MemoryString.capture({ level = level })
       ns.Repository.storeLevel(level, snapshot)

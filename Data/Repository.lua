@@ -266,11 +266,31 @@ end
 
 -- levels ---------------------------------------------------------------------
 
+--[[
+Memory 1.x stored level keys as strings ("2"). Prefer the numeric key and
+fold a string twin into it so the journal does not list the level twice.
+]]
+local function levelRow(levels, level)
+  local existing = levels[level]
+  local asString = levels[tostring(level)]
+  if type(existing) ~= 'table' and type(asString) == 'table' then
+    levels[level] = asString
+    levels[tostring(level)] = nil
+    existing = asString
+  elseif type(existing) == 'table' and type(asString) == 'table' and existing ~= asString then
+    levels[tostring(level)] = nil
+  elseif type(asString) == 'table' and existing == asString then
+    levels[tostring(level)] = nil
+  end
+  return existing
+end
+
 function Repository.storeLevel(level, snapshot)
   if not current then return end
   level = tonumber(level)
   if not level then return end
-  local existing = current.levels[level]
+  if type(current.levels) ~= 'table' then current.levels = {} end
+  local existing = levelRow(current.levels, level)
   if type(existing) == 'table' and type(existing.date) == 'string' and existing.date ~= '' then
     return existing
   end
@@ -280,19 +300,25 @@ function Repository.storeLevel(level, snapshot)
     subZone = snapshot.subZone or '-',
     moment = snapshot.moment or 0,
   }
+  current.levels[tostring(level)] = nil
 end
 
 function Repository.levels()
   local levels = {}
-  if not current then return levels end
+  local seen = {}
+  if not current or type(current.levels) ~= 'table' then return levels end
   for level, data in pairs(current.levels) do
-    if tonumber(level) and type(data) == 'table' then
+    local n = tonumber(level)
+    if n and type(data) == 'table' and not seen[n] then
+      seen[n] = true
+      levelRow(current.levels, n)
+      local row = current.levels[n] or data
       table.insert(levels, {
-        level = tonumber(level),
-        date = data.date,
-        zone = data.zone ~= '-' and data.zone or nil,
-        subZone = data.subZone ~= '-' and data.subZone or nil,
-        moment = tonumber(data.moment),
+        level = n,
+        date = row.date,
+        zone = row.zone ~= '-' and row.zone or nil,
+        subZone = row.subZone ~= '-' and row.subZone or nil,
+        moment = tonumber(row.moment),
       })
     end
   end

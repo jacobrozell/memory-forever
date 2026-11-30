@@ -6,9 +6,17 @@ All notable changes to Memory Forever, by Jacob Rozell. Releases follow [semver]
 
 ### Fixed
 - Memories work again after Forever's 2026-11-20 hotfix that blanks `GetRealmName()`. Characters are found by GUID under the realm key they already have, or under `Forever` when they are new. `/mem` prints and reminders come back.
+- A Memory 1.x string level key (`"11"`) is folded into the numeric key, so the journal does not list the same level twice.
+- `/mem here` lists per-place death events on the timeline, not only in the summary line.
+- `Zones discovered` counts a zone that only has subzone visits (Memory 1.x imports).
+- Chat says when a legacy Memory import is skipped because memories are already saved.
 
 ### Changed
 - Checked on Forever build 71139 (was 70009). Ships `MemoryForever_Forever.toc` alongside the Camelot TOC.
+- Screenshots prefer `RaidWarningUtil.AddMessage` and wait 2 seconds so the caption is in the shot.
+- `/mem journal` opens the journal like bare `/mem`, and help lists it.
+- Stats include business visits and can name a zone-level most-visited place.
+- README notes that memories are one account-wide plain-text SavedVariables file.
 
 ### Tested
 - Stub suite covers blank `GetRealmName` with an existing GUID under the old realm key.

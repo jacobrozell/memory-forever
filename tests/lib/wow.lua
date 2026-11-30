@@ -301,6 +301,11 @@ function M.newClient(options)
   env.Screenshot = function() ctl.screenshots = ctl.screenshots + 1 end
   env.RaidWarningFrame = newObject('Frame', 'RaidWarningFrame')
   env.RaidNotice_AddMessage = function(_, message) table.insert(ctl.raidNotices, message) end
+  env.RaidWarningUtil = {
+    AddMessage = function(message)
+      table.insert(ctl.raidNotices, message)
+    end,
+  }
   env.UIFrameFadeOut = noop
   env.GetCursorPosition = function() return 600, 400 end
   env.geterrorhandler = function() return function(err) table.insert(ctl.errors, err) end end

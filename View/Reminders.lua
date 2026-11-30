@@ -11,13 +11,19 @@ local Settings = ns.Settings
 
 --[[
 Takes a screenshot, flashing a caption first so it ends up in the picture.
+Waits 2 seconds so the caption is in frame (upstream Memory timing).
 ]]
 function Reminders.screenshot(caption)
   if type(Screenshot) ~= 'function' then return false end
-  if caption and type(RaidNotice_AddMessage) == 'function' and RaidWarningFrame then
-    pcall(RaidNotice_AddMessage, RaidWarningFrame, caption, { r = 1, g = 1, b = 1 })
+  if caption then
+    local color = { r = 1, g = 1, b = 1 }
+    if RaidWarningUtil and type(RaidWarningUtil.AddMessage) == 'function' then
+      pcall(RaidWarningUtil.AddMessage, caption, color)
+    elseif type(RaidNotice_AddMessage) == 'function' and RaidWarningFrame then
+      pcall(RaidNotice_AddMessage, RaidWarningFrame, caption, color)
+    end
   end
-  ns.Events.after(1, function() Screenshot() end)
+  ns.Events.after(2, function() Screenshot() end)
   return true
 end
 
