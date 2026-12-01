@@ -18,7 +18,15 @@ If you want to support Adriano: https://github.com/sponsors/adrianocastro189
 
 If you want to support me: https://buymeacoffee.com/jacobrozelq?status=1
 
-> **Status: 2.0.0-beta.2.** Checked on Forever build 71139 after the 2026-11-20 blank-`GetRealmName` hotfix. Load, reminders, and character binding work again. Please report Lua errors (BugSack output) in the issues.
+> **Status: 2.0.0-beta.2** on the `beta-build` branch. Checked on Forever build 71139 after the 2026-11-20 blank-`GetRealmName` hotfix. Load, reminders, and character binding work again. Please report Lua errors (BugSack output) in the issues.
+
+## Branches
+
+| Branch | What it is |
+|---|---|
+| **`beta-build`** | Current Memory Forever. Forever-only memories, the blank-realm fix, journal/stats polish, and everything after the first port. **Use this.** |
+| **`alpha-port`** | Frozen first Forever port of Adriano's Memory 1.6.0 (`2.0.0-alpha.1`). No later Memory Forever features. Kept for history and comparison. |
+| `main` | Upstream pause notice from the original Memory repo. Not the Forever addon. |
 
 ## What it remembers
 
@@ -135,6 +143,8 @@ Memories live in one account-wide plain-text SavedVariables file (`MemoryForever
 
 ## Development
 
+Work happens on **`beta-build`**. `alpha-port` stays at the first Forever port and is not for new commits.
+
 No Stormwind Library: the addon is plain Lua 5.1 in a private namespace. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design and [docs/API_AUDIT.md](docs/API_AUDIT.md) for every event and API, with what changed for Forever.
 
 ### Tests
@@ -147,7 +157,7 @@ python -m venv .venv
 .venv/Scripts/python tests/run.py
 ```
 
-`lua5.1 tests/run.lua` works too. CI runs the suite on every push.
+`lua5.1 tests/run.lua` works too. CI runs the suite on every push to `beta-build`.
 
 ### In-game test checklist
 
