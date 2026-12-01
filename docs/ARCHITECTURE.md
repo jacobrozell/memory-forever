@@ -101,7 +101,7 @@ MemoryAddon_Settings = { moments = { ... }, ['memory.printChance'] = '0.2', ... 
 | `Data/Memory.lua` | Read-only memory value object |
 | `Data/Repository.lua` | Per-character storage: `bind`, `get` (no side effects), `store`, `list`, `walk`, levels |
 | `View/Formatter.lua` | Reminder sentences, ported from `MemoryTextFormatter` |
-| `View/Toast.lua` | Pop-up frame |
+| `View/Toast.lua` | Story pop-up frame. Draggable; saves `toastOffsetX` / `toastOffsetY`. Click dismisses. `Toast.resetPosition()` restores the default top-center spot. |
 | `View/Reminders.lua` | `ns.record(spec)` stores a memory and then runs the reminder logic: random chat or toast, random screenshot, and the place pop-ups for returns and repeat deaths, with throttling |
 | `View/Tooltip.lua` | `TooltipDataProcessor` post-calls for units and items |
 | `Trackers/Trackers.lua` | Tracker registry with API and event requirements, shown in `/mem status` |
@@ -129,7 +129,8 @@ Zones/Deaths additionally call Reminders.placeReturn / placeDeath (place pop-ups
 ```
 MemoryForeverDB = {
   schemaVersion = 3,
-  settings = { printChance = 0.2, reminderStyle = 'chat', placeToasts = true, ... },
+  settings = { printChance = 0.2, reminderStyle = 'chat', placeToasts = true,
+               toastOffsetX = 0, toastOffsetY = -150, ... },
   moments  = { 'label', ... },
   realms   = { [realm] = { [playerGUID] = {
     meta    = { name, class },

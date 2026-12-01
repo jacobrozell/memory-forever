@@ -52,6 +52,7 @@ Verdicts: ✅ works as-is · 🔁 swapped to a modern API · 🧱 redesigned · 
 | `GameTooltip:HookScript('OnTooltipSetUnit'/'OnTooltipSetItem')` | Library (Classic path) | ❌ / 🛡 | Used only if `TooltipDataProcessor` is missing **and** the script exists |
 | `TooltipDataProcessor`, `Enum.TooltipDataType` | Library (Retail path) | ✅ | Primary tooltip hook. The unit comes from `tooltip:GetUnit()`, so the target frame works too. |
 | `Screenshot`, `RaidWarningUtil.AddMessage`, `RaidNotice_AddMessage` | Screenshots | 🔁 | Prefers `RaidWarningUtil.AddMessage`; falls back to `RaidNotice_AddMessage`. Caption waits 2 seconds before the shot. |
+| `Frame:StartMoving` / `StopMovingOrSizing`, `GetLeft` / `GetBottom` | Story pop-up | ✅ | `View/Toast.lua` drag-to-move; offsets stored in settings. |
 | `date`, `time` | Dates | ✅ | DST-safe whole-day math |
 | `CreateFrame('Frame')` + `OnUpdate` wait helper | Delays | 🔁 | `C_Timer.After` |
 | `issecretvalue` | – | ✅ new | `Safe.isSecret`. If the function is missing, nothing is treated as secret. |

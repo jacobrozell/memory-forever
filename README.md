@@ -49,6 +49,8 @@ For each of these it stores how many times it happened and the first and last ti
 
 When a memory is stored there's a chance (20% by default) that you get reminded of it in chat, in a pop-up, or both. When you return to a place you've been before, or die somewhere you died before, a pop-up tells you. The same place won't pop up again for 30 minutes.
 
+**Story pop-ups** (place returns, deaths, runs, gear, campfires, and toast-style reminders): drag to move; the spot is saved for the account. Click to dismiss. Hover the pop-up for a reminder. Reset with `/mem toast reset` or Options → **Reset pop-up position**. Try a sample with `/mem toast`.
+
 Memories also show in NPC, player and item tooltips.
 
 ## Commands
@@ -84,6 +86,8 @@ A moment is a label that gets attached to every memory you record while it's the
 | `reminderStyle` | `chat` | `chat`, `toast`, `both` or `off` |
 | `placeToasts` | `on` | Pop-ups for returning to a place or dying where you died before |
 | `placeToastCooldown` | `30` | Minutes before the same place pops up again |
+| `toastOffsetX` | `0` | Pop-up horizontal offset from the top center (drag the pop-up to set) |
+| `toastOffsetY` | `-150` | Pop-up vertical offset from the top (drag the pop-up to set) |
 | `showInTooltips` | `on` | Memories in tooltips |
 | `screenshotOnLevelUp` | `on` | |
 | `screenshotOnAchievement` | `on` | |
@@ -166,7 +170,7 @@ Install with BugGrabber and BugSack enabled, then:
 - [ ] Fresh character: loads with no errors, `/mem status` shows which trackers are on
 - [ ] `/reload`: no errors, memories still there
 - [ ] Existing SavedVariables (second login)
-- [ ] Walk between subzones: visits counted, return pop-up on a second visit
+- [ ] Walk between subzones: visits counted, return pop-up on a second visit; drag the pop-up, `/reload`, confirm it stayed
 - [ ] Talk to an NPC, pick up and turn in a quest, buy, sell and repair: NPC tooltip shows Talked, Quests turned in, Business
 - [ ] Open-world combat: "Fought" on the NPC's tooltip
 - [ ] Loot in the open world, then hover the item
