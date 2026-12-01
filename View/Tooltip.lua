@@ -26,6 +26,13 @@ local function stamp(snapshot)
   return text
 end
 
+local function where(snapshot)
+  if not snapshot or not snapshot.location then return nil end
+  local location = snapshot:location()
+  if location == '' then return nil end
+  return location
+end
+
 function Tooltip.addMemories(tooltip, memories)
   if #memories == 0 then return false end
   tooltip:AddLine(' ')
@@ -35,9 +42,15 @@ function Tooltip.addMemories(tooltip, memories)
     tooltip:AddDoubleLine(label, ns.Util.plural(memory.x, 'time'), 1, 1, 1, 1, 1, 1)
     if memory.x == 1 then
       tooltip:AddDoubleLine('    When', stamp(memory.first))
+      local at = where(memory.first)
+      if at then tooltip:AddDoubleLine('    Where', at) end
     else
       tooltip:AddDoubleLine('    First', stamp(memory.first))
+      local firstAt = where(memory.first)
+      if firstAt then tooltip:AddDoubleLine('    First at', firstAt) end
       tooltip:AddDoubleLine('    Last', stamp(memory.last))
+      local lastAt = where(memory.last)
+      if lastAt then tooltip:AddDoubleLine('    Last at', lastAt) end
     end
   end
   return true

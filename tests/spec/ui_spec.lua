@@ -27,8 +27,103 @@ describe('Queries', function()
     H.eq(s.deadliest.label, 'Goldshire, Elwynn Forest')
     H.eq(s.npcs, 1)
     H.eq(s.itemsLooted, 1)
+    H.eq(s.mostLooted.label, 'Linen Cloth')
+    H.eq(s.mostTalked.label, 'Marshal Dughan')
     H.eq(s.levels, 1)
+    H.eq(s.logins, 1)
     H.eq(s.since, '26-11-12')
+  end)
+
+  it('names favorites, runs, camps, flights, spending and moments in stats', function()
+    local ctl = WoW.start()
+    ctl.units.npc = { guid = 'Creature-0-1-2-3-240-0001', name = 'Marshal Dughan' }
+    ctl.event('GOSSIP_SHOW')
+    ctl.advance(601)
+    ctl.event('GOSSIP_SHOW')
+    ctl.units.target = { guid = 'Creature-0-1-2-3-6-0001', name = 'Kobold Vermin', canAttack = true }
+    ctl.event('PLAYER_REGEN_DISABLED')
+    ctl.event('PLAYER_REGEN_ENABLED')
+    ctl.units.target = { guid = 'Creature-0-1-2-3-6-0002', name = 'Kobold Vermin', canAttack = true }
+    ctl.event('PLAYER_REGEN_DISABLED')
+    ctl.event('PLAYER_REGEN_ENABLED')
+    ctl.event('CHAT_MSG_LOOT', 'You receive loot: |cffffffff|Hitem:2589::|h[Linen Cloth]|h|r.', 'Tester')
+    ctl.event('CHAT_MSG_LOOT', 'You receive loot: |cffffffff|Hitem:2589::|h[Linen Cloth]|h|r.', 'Tester')
+    ctl.slash('moment "Leveling with Sam"')
+    ctl.inInstance = true
+    ctl.moveTo('The Stockade', '')
+    ctl.advance(20)
+    ctl.inInstance = false
+    ctl.moveTo('Stormwind City', '')
+    ctl.inInstance = true
+    ctl.advance(20)
+    ctl.moveTo('The Stockade', '')
+    ctl.advance(20)
+    ctl.inInstance = false
+    ctl.moveTo('Elwynn Forest', 'Goldshire')
+    ctl.groupSize = 2
+    ctl.units.party1 = { guid = 'Player-1-00000002', name = 'Sam', realm = 'Forever Realm' }
+    ctl.buffs = { { name = 'Camping' }, { name = 'Sharpening Wheel' } }
+    ctl.event('UNIT_AURA', 'player')
+    ctl.onTaxi = true
+    ctl.event('ZONE_CHANGED_NEW_AREA')
+    ctl.advance(5)
+    ctl.onTaxi = false
+    ctl.event('PLAYER_CONTROL_GAINED')
+    ctl.money = 50000
+    ctl.units.npc = { guid = 'Creature-0-1-2-3-45-0001', name = 'Quartermaster Lewis' }
+    ctl.event('MERCHANT_SHOW')
+    ctl.money = 40000
+    ctl.event('PLAYER_MONEY')
+    ctl.units.npc = { guid = 'Creature-0-1-2-3-240-0001', name = 'Marshal Dughan' }
+    ctl.event('QUEST_COMPLETE')
+    ctl.event('QUEST_TURNED_IN', 123, 100, 0)
+    ctl.ns.Repository.addPlaceTime('Elwynn Forest', 'Goldshire', 120)
+    ctl.ns.Repository.addPlaceTime('Westfall', nil, 30)
+    ctl.advanceDays(3)
+    local s = ctl.ns.Queries.stats()
+    H.eq(s.mostTalked.label, 'Marshal Dughan')
+    H.eq(s.mostTalked.x >= 2, true)
+    H.eq(s.mostFought.label, 'Kobold Vermin')
+    H.eq(s.mostLooted.label, 'Linen Cloth')
+    H.eq(s.mostLooted.x, 2)
+    H.eq(s.runs, 2)
+    H.eq(s.runKinds, 1)
+    H.eq(s.mostRun.label, 'The Stockade')
+    H.eq(s.camps, 1)
+    H.eq(s.campFeatures, 1)
+    H.eq(s.mostFeature.label, 'Sharpening Wheel')
+    H.eq(s.mostCampedWith.label, 'Sam')
+    H.eq(s.flights, 1)
+    H.eq(s.spent, 10000)
+    H.eq(s.moments, 1)
+    H.eq(s.busiestMoment.label, 'Leveling with Sam')
+    H.eq(s.seconds >= 150, true)
+    H.eq(s.longestStay.label, 'Goldshire, Elwynn Forest')
+    H.eq(s.mostQuested.label, 'Goldshire, Elwynn Forest')
+    H.eq(s.questNpcs, 1)
+    H.eq(s.vendorNpcs, 1)
+    H.eq(s.days, 3)
+    H.eq(s.logins >= 1, true)
+    local lines = ctl.ns.Queries.statsLines()
+    H.contains(lines, 'Most talked to')
+    H.contains(lines, 'Most fought')
+    H.contains(lines, 'Most looted item')
+    H.contains(lines, 'Dungeon and raid runs')
+    H.contains(lines, 'Most run instance')
+    H.contains(lines, 'Campfires')
+    H.contains(lines, 'Camp features used')
+    H.contains(lines, 'Most camped with')
+    H.contains(lines, 'Flights taken')
+    H.contains(lines, 'Gold spent at vendors')
+    H.contains(lines, 'Vendors visited')
+    H.contains(lines, 'Quest NPCs')
+    H.contains(lines, 'Time in remembered places')
+    H.contains(lines, 'Longest stay')
+    H.contains(lines, 'Most quested place')
+    H.contains(lines, 'Busiest moment')
+    H.contains(lines, '3 days')
+    H.contains(lines, 'Moments')
+    H.contains(lines, 'Logins')
   end)
 
   it('names the player you grouped with most', function()
@@ -188,9 +283,9 @@ describe('UI', function()
     local ctl = session()
     H.truthy(ctl.optionsCategory)
     ctl.slash('options')
-    H.eq(ctl.openedCategory, 'category:Memory Forever')
-    -- show the panel and click every button/checkbox in it
-    local panel = ctl.optionsPanel
+    H.truthy(ctl.ns.Options.isShown())
+    local panel = ctl.env.MemoryForeverOptions
+    H.truthy(panel)
     panel._scripts.OnShow(panel)
     for _, frame in ipairs(ctl.frames) do
       if frame._parent == panel and frame._scripts.OnClick then

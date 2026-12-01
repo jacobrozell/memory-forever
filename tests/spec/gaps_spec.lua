@@ -185,24 +185,21 @@ describe('Journal, options, minimap, and tooltips', function()
     ctl.env.CreateFrame = create
   end)
 
-  it('falls back to the old options panel and says when that is missing too', function()
+  it('still opens settings when the Blizzard AddOns bridge is missing', function()
     local ctl = WoW.start({ configure = function(c)
       c.env.Settings.RegisterCanvasLayoutCategory = nil
       c.env.InterfaceOptions_AddCategory = function(panel) c.legacyPanel = panel end
-      c.env.InterfaceOptionsFrame_OpenToCategory = function(panel) c.legacyOpened = panel end
     end })
     ctl.slash('config')
-    H.truthy(ctl.legacyOpened)
-    ctl.env.InterfaceOptionsFrame_OpenToCategory = nil
-    ctl.ns.Options.open()
-    H.contains(ctl.chatText(), 'Open Options > AddOns')
+    H.truthy(ctl.ns.Options.isShown())
+    H.truthy(ctl.legacyPanel)
   end)
 
   it('reports a broken options panel and a broken minimap button', function()
     local ctl = WoW.start({ configure = function(c)
-      c.env.Settings.RegisterCanvasLayoutCategory = function() error('options broke') end
       local create = c.env.CreateFrame
       c.env.CreateFrame = function(kind, name, parent, template)
+        if name == 'MemoryForeverOptions' then error('options broke') end
         if name == 'MemoryForeverMinimapButton' then error('minimap broke') end
         return create(kind, name, parent, template)
       end
@@ -217,7 +214,7 @@ describe('Journal, options, minimap, and tooltips', function()
     local ctl = WoW.start()
     local button = ctl.env.MemoryForeverMinimapButton
     button._scripts.OnEnter(button)
-    H.contains(ctl.env.GameTooltip._lines, 'Drag to move.')
+    H.contains(ctl.env.GameTooltip._lines, 'Drag around the minimap to move.')
     button._scripts.OnLeave()
     button._scripts.OnDragStart(button)
     button._scripts.OnUpdate(button)
@@ -225,7 +222,7 @@ describe('Journal, options, minimap, and tooltips', function()
     H.truthy(angle)
     button._scripts.OnDragStop(button)
     button:Click('RightButton')
-    H.eq(ctl.openedCategory, 'category:Memory Forever')
+    H.truthy(ctl.ns.Options.isShown())
     ctl.env.MemoryForever_OnAddonCompartmentClick(nil, 'RightButton')
     H.noErrors(ctl)
   end)

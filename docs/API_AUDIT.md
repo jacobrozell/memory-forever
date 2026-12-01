@@ -24,6 +24,7 @@ Verdicts: ✅ works as-is · 🔁 swapped to a modern API · 🧱 redesigned · 
 | `COMBAT_LOG_EVENT`, `COMBAT_LOG_EVENT_UNFILTERED` | Fights | ❌ | Closed to addons. **Never registered.** A test asserts this. |
 | `PLAYER_REGEN_DISABLED` / `PLAYER_REGEN_ENABLED`, `PLAYER_TARGET_CHANGED`, `PLAYER_FOCUS_CHANGED` | – | 🧱 new | Fight redesign: attackable target and focus NPCs seen during combat are recorded when combat ends |
 | `CHAT_MSG_LOOT` | Loot | 🔁 | Open world only. Text is checked with `issecretvalue` (secret in instances). Patterns are escaped and the name comes from the link. |
+| `CHAT_MSG_TEXT_EMOTE`, `CHAT_MSG_EMOTE` | – | ✅ new | Own slash/custom emotes and emotes aimed at the player (`Trackers/Emotes.lua`). |
 | `LOOT_OPENED`, `LOOT_CLOSED` | – | ✅ new | Instance loot: the bag-count delta of items that were in the loot window |
 | `GROUP_ROSTER_UPDATE` | Party | ✅ | Deferred to `PLAYER_REGEN_ENABLED` when it fires in combat |
 | `TOOLTIP_UNIT_SHOWN` / `TOOLTIP_ITEM_SHOWN` | Library pseudo-events | 🔁 | `TooltipDataProcessor.AddTooltipPostCall` |
@@ -34,7 +35,9 @@ Verdicts: ✅ works as-is · 🔁 swapped to a modern API · 🧱 redesigned · 
 |---|---|---|---|
 | `GetZoneText`, `GetSubZoneText` | Location | ✅ | Through `Safe.api`. A secret value is treated as unknown. |
 | `GetMinimapZoneText` | Subzone fallback | ❌ | Not needed |
-| `HasFullControl`, `UnitOnTaxi`, `IsFlying` | Skip visits while not in control | ✅ | Same |
+| `HasFullControl`, `UnitOnTaxi`, `IsFlying` | Skip visits while not in control | ✅ | Same. `UnitOnTaxi` also drives flight-path counts (`Trackers/Flights.lua`). |
+| `GetMoney` | – | ✅ new | Copper spent while a merchant is open (`Trackers/Npcs.lua`). |
+| `DoEmote` + `hooksecurefunc` | – | 🛡 new | Optional emote token for slash emotes; falls back to parsing `You <verb>`. |
 | `UnitGUID`, `UnitName` | NPC, player and target identity | 🛡 | `Safe.unitGUID` / `Safe.unitName`. Secret values become `nil` and the memory is skipped. |
 | `UnitLevel('player')` | Level in memory strings | ✅ | Player data isn't secret |
 | `UnitCanAttack` | – | 🛡 new | Fight filter |
@@ -59,7 +62,7 @@ Verdicts: ✅ works as-is · 🔁 swapped to a modern API · 🧱 redesigned · 
 | `C_EventUtils.IsEventValid` | – | ✅ new | Event gating, plus a `pcall` around `RegisterEvent` |
 | `C_AddOns.GetAddOnMetadata` | – | 🔁 new | Version (falls back to `GetAddOnMetadata`) |
 | `GetBuildInfo` | – | ✅ new | Login note when the Forever build or interface changes. `/mem status` shows the build. |
-| `Settings.RegisterCanvasLayoutCategory`, `Settings.RegisterAddOnCategory`, `Settings.OpenToCategory` | – | ✅ new | Options panel. Falls back to `InterfaceOptions_AddCategory`. |
+| `Settings.RegisterCanvasLayoutCategory`, `Settings.RegisterAddOnCategory` | – | ✅ new | Thin Options > AddOns bridge that opens the settings window. Falls back to `InterfaceOptions_AddCategory`. |
 | `SlashCmdList` | Library command system | 🔁 | Direct: `/mem`, `/memoryforever` |
 | `DEFAULT_CHAT_FRAME:AddMessage` | Output | ✅ | Same |
 

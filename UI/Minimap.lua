@@ -1,7 +1,7 @@
 --[[
-A minimap button (left-click: journal, right-click: options, drag: move). No
-LibDBIcon dependency. Also wires the AddOns compartment entry declared in the
-TOC (AddonCompartmentFunc).
+A minimap button (left-click: journal, right-click: settings, drag around the
+minimap to move). No LibDBIcon dependency. Also wires the AddOns compartment
+entry declared in the TOC (AddonCompartmentFunc).
 ]]
 local _, ns = ...
 
@@ -60,9 +60,9 @@ local function build()
   button:SetScript('OnEnter', function(self)
     GameTooltip:SetOwner(self, 'ANCHOR_LEFT')
     GameTooltip:AddLine(ns.NAME)
-    GameTooltip:AddLine('Left-click to open the journal.', 1, 1, 1)
-    GameTooltip:AddLine('Right-click to open options.', 1, 1, 1)
-    GameTooltip:AddLine('Drag to move.', 1, 1, 1)
+    GameTooltip:AddLine('Left-click: journal', 1, 1, 1)
+    GameTooltip:AddLine('Right-click: settings', 1, 1, 1)
+    GameTooltip:AddLine('Drag around the minimap to move.', 0.7, 0.7, 0.7)
     GameTooltip:Show()
   end)
   button:SetScript('OnLeave', function() GameTooltip:Hide() end)

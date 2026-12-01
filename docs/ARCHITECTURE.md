@@ -106,8 +106,10 @@ MemoryAddon_Settings = { moments = { ... }, ['memory.printChance'] = '0.2', ... 
 | `View/Tooltip.lua` | `TooltipDataProcessor` post-calls for units and items |
 | `Trackers/Trackers.lua` | Tracker registry with API and event requirements, shown in `/mem status` |
 | `Trackers/*.lua` | Zones, deaths, levels, achievements, NPCs, fights, loot, group |
-| `UI/Queries.lua` | Journal lists, filters and sorts, per-place timeline, stats. No UI code, so it's testable. |
-| `UI/Journal.lua`, `UI/Minimap.lua`, `UI/Options.lua` | Journal window, minimap button and compartment entry, Settings-API panel |
+| `UI/Queries.lua` | Journal lists, filters and sorts, per-place timeline, stats (including emotes). No UI code, so it's testable. |
+| `Trackers/Emotes.lua` | Own slash/custom emotes and emotes received via `CHAT_MSG_TEXT_EMOTE` / `CHAT_MSG_EMOTE` |
+| `Trackers/Flights.lua` | Completed taxi rides when `UnitOnTaxi` falls |
+| `UI/Journal.lua`, `UI/Minimap.lua`, `UI/Options.lua` | Journal window, minimap button and compartment entry, settings window (plus a thin Options > AddOns bridge) |
 | `Commands.lua` | `/mem`, `/memoryforever` |
 | `Init.lua` | `ADDON_LOADED` → DB init; `PLAYER_LOGIN` → bind the character, enable trackers, tooltips and UI |
 
@@ -135,7 +137,8 @@ MemoryForeverDB = {
   realms   = { [realm] = { [playerGUID] = {
     meta    = { name, class },
     misc    = { login = leaf, others = { die = leaf }, achievements = { [name] = { earn = leaf } } },
-    npcs    = { [name] = { talk|business|fight|quest = leaf } },
+    npcs    = { [name] = { talk|business|fight|quest = leaf,
+                           places = { [zone] = { talk|business|fight|quest = leaf } } } },
     players = { ['Name-Realm'] = { party = leaf } },
     zones   = { [zone] = { visit = leaf, subzones = { [subzone] = { visit = leaf } } } },
     items   = { [name] = { loot = leaf } },

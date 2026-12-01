@@ -86,6 +86,7 @@ function M.newClient(options)
     inCombat = false,
     inInstance = false,
     onTaxi = false,
+    money = 100000,
     flying = false,
     fullControl = true,
     raid = false,
@@ -286,6 +287,7 @@ function M.newClient(options)
     return da ~= nil and db ~= nil and da.guid == db.guid
   end
   env.UnitOnTaxi = function() return ctl.onTaxi end
+  env.GetMoney = function() return ctl.money or 0 end
   env.HasFullControl = function() return ctl.fullControl end
   env.IsFlying = function() return ctl.flying end
   env.InCombatLockdown = function() return ctl.inCombat end
@@ -317,6 +319,18 @@ function M.newClient(options)
   env.GetMinimapZoneText = function() return ctl.subzone ~= '' and ctl.subzone or ctl.zone end
   env.GetAchievementInfo = function(id) return id, 'Achievement ' .. tostring(id) end
   env.Screenshot = function() ctl.screenshots = ctl.screenshots + 1 end
+  env.DoEmote = function(token)
+    if ctl.doEmote then ctl.doEmote(token) end
+  end
+  env.hooksecurefunc = function(name, fn)
+    if name == 'DoEmote' then
+      local previous = ctl.doEmote
+      ctl.doEmote = function(token)
+        if previous then previous(token) end
+        fn(token)
+      end
+    end
+  end
   env.RaidWarningFrame = newObject('Frame', 'RaidWarningFrame')
   env.RaidNotice_AddMessage = function(_, message) table.insert(ctl.raidNotices, message) end
   env.RaidWarningUtil = {

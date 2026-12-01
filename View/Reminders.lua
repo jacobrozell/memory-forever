@@ -68,13 +68,23 @@ function ns.record(spec)
     ns.Events.report(previous)
     return nil
   end
-  local writeOk, leaf = pcall(ns.Repository.store, spec.category, spec.path, spec.interaction, spec.x or 1)
+  local added = spec.x or 1
+  local writeOk, leaf = pcall(ns.Repository.store, spec.category, spec.path, spec.interaction, added)
   if not writeOk then
     ns.Events.report(leaf)
     return previous
   end
+  -- Per-zone tallies for NPC interactions (talk, fight, quest, business).
+  -- Skipped when the path is already a places leaf, or when the zone is unknown.
+  if leaf and spec.category == 'npcs' and spec.path[1] and spec.path[2] ~= 'places' then
+    local snapshot = ns.MemoryString.capture()
+    local zone = snapshot and snapshot.zone
+    if zone and zone ~= '' then
+      pcall(ns.Repository.store, 'npcs', { spec.path[1], 'places', zone }, spec.interaction, added, snapshot)
+    end
+  end
   if leaf and not spec.quiet and spec.verbs then
-    local shown, err = pcall(Reminders.afterStore, previous, spec.verbs, spec.x or 1)
+    local shown, err = pcall(Reminders.afterStore, previous, spec.verbs, added)
     if not shown then ns.Events.report(err) end
   end
   if leaf then

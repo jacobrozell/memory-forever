@@ -46,12 +46,12 @@ end
 local HELP = {
   { '', 'Open the journal.' },
   { 'journal', 'Open the journal.' },
-  { 'here', 'What happened in this place.' },
+  { 'here [place]', 'What happened here, or in a named place (e.g. Westfall).' },
   { 'stats', 'Totals: deaths, places, most visited.' },
   { 'moment "label"', 'Set this character\'s moment. Alias: addm.' },
   { 'moment', 'Show this character\'s moment. Alias: getm.' },
   { 'moment off', 'Stop attaching a moment on this character.' },
-  { 'options', 'Open the options panel.' },
+  { 'options', 'Open the settings window.' },
   { 'settings', 'List settings and their values.' },
   { 'set <key> <value>', 'Change a setting.' },
   { 'get <key>', 'Show a setting.' },
@@ -84,8 +84,14 @@ handlers.journal = function()
   if not ns.Journal.open() then printHelp() end
 end
 
-handlers.here = function()
-  local lines, place = ns.Queries.here()
+handlers.here = function(tokens, line)
+  local query = restOf(line, 'here')
+  local zone, subZone = ns.Queries.resolvePlace(query)
+  if query ~= '' and not zone then
+    ns.print('No remembered place matches "' .. query .. '".')
+    return
+  end
+  local lines, place = ns.Queries.here(zone, subZone)
   if not place then
     ns.print("I don't know where we are yet.")
     return

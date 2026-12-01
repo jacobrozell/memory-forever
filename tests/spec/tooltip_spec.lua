@@ -16,6 +16,7 @@ describe('Tooltips', function()
     H.contains(lines, 'Memory Forever')
     H.contains(lines, 'Talked | 1 time')
     H.contains(lines, 'When | Nov 12, 2026, level 10')
+    H.contains(lines, 'Where | Goldshire, Elwynn Forest')
   end)
 
   it('shows player memories keyed by name and realm', function()

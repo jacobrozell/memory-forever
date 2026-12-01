@@ -205,6 +205,27 @@ function Repository.placeQuests(zone, subZone)
 end
 
 --[[
+Calls fn(zone, subZone, node) for the zone node and each subzone node.
+subZone is nil on the zone itself.
+]]
+function Repository.walkPlaces(fn)
+  if not current or type(current.zones) ~= 'table' then return end
+  for zone, zoneNode in pairs(current.zones) do
+    if type(zone) == 'string' and type(zoneNode) == 'table' and not isLeaf(zoneNode) then
+      fn(zone, nil, zoneNode)
+      local subs = zoneNode.subzones
+      if type(subs) == 'table' and not isLeaf(subs) then
+        for subZone, subNode in pairs(subs) do
+          if type(subZone) == 'string' and type(subNode) == 'table' and not isLeaf(subNode) then
+            fn(zone, subZone, subNode)
+          end
+        end
+      end
+    end
+  end
+end
+
+--[[
 How many named areas this character has discovered in a zone.
 ]]
 function Repository.areasDiscovered(zone)

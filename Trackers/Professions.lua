@@ -16,6 +16,10 @@ local function note(name, rank)
   if not Professions.seeded or not previous or rank <= previous then return end
   for _, mark in ipairs(ns.Forever.professionMarks) do
     if previous < mark and rank >= mark then
+      ns.record({
+        category = 'misc', path = { 'professions', name }, interaction = 'skill', quiet = true,
+        verbs = { past = 'reached a milestone in', present = 'reach a milestone in', subject = name },
+      })
       ns.Forever.say(name .. ' reached ' .. mark .. '. That is a Legacy milestone for a crafting profession.')
     end
   end

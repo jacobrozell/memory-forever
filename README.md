@@ -2,9 +2,9 @@
 
 A World of Warcraft: Forever addon that remembers what you do in the world and occasionally reminds you of it:
 
-> *The first time I looted a **Linen Cloth** was 41 days ago*
+> *The first time I looted a **Linen Cloth** was 41 days ago at Goldshire, Elwynn Forest*
 >
-> **Goldshire**: You've been here 30 times. Last visit: 3 days ago. You died here 2 times.
+> **Westfall**: Visited 12 times. Fought: Kobold Vermin (20), Defias Thug (8). Quests: Quartermaster Lewis (3).
 
 **Author:** Jacob Rozell
 
@@ -18,13 +18,13 @@ If you want to support Adriano: https://github.com/sponsors/adrianocastro189
 
 If you want to support me: https://buymeacoffee.com/jacobrozelq?status=1
 
-> **Status: 2.0.0-beta.2** on the `beta-build` branch. Checked on Forever build 71139 after the 2026-11-20 blank-`GetRealmName` hotfix. Load, reminders, and character binding work again. Please report Lua errors (BugSack output) in the issues.
+> **Status: 2.0.0-beta.3** on the `beta-build` branch. Checked on Forever build 71139. Please report Lua errors (BugSack output) in the issues.
 
 ## Branches
 
 | Branch | What it is |
 |---|---|
-| **`beta-build`** | Current Memory Forever. Forever-only memories, the blank-realm fix, journal/stats polish, and everything after the first port. **Use this.** |
+| **`beta-build`** | Current Memory Forever. Forever-only memories, journal/stats, place summaries, and everything after the first port. **Use this.** |
 | **`alpha-port`** / **`main`** | Same commit: frozen first Forever port of Adriano's Memory 1.6.0 (`2.0.0-alpha.1`). No later Memory Forever features. |
 
 ## What it remembers
@@ -37,9 +37,11 @@ For each of these it stores how many times it happened and the first and last ti
 | **Deaths** | How often you died, and where. A death after at least 5 minutes without one says how long that stretch was. |
 | **Dungeons** | One memory when you leave: how long the run was, how many times you died, and who was with you. |
 | **Levels** | When and where you reached each level, with a screenshot |
-| **NPCs** | Talking, doing business (buy, sell, repair), turning in quests, and fights |
+| **NPCs** | Talking, doing business (buy, sell, repair), turning in quests, and fights. Totals are global; **per-zone tallies** start with this version so Here / `/mem here Westfall` can list what you fought and quested there. |
 | **Items** | Everything you loot, and the first time you equip something |
 | **Campfires** | Each time you sit at a campfire, where, which camp features you sat by, and who was there with you |
+| **Flights** | Completed flight paths (very short cancelled hops are ignored) |
+| **Emotes** | Your slash emotes (`/wave`, `/dance`, …), custom `/emote` lines, and emotes other players aim at you |
 | **Forever places** | The first time you enter a new Forever zone, or finish a first run of a new Forever dungeon or raid |
 | **Legacy** | Level 25, 45, and 60, and crafting skill 150, 225, and 300 |
 | **New people** | The first Skyborne you group with, and the first of a race and class pair that is new in Forever |
@@ -51,26 +53,43 @@ When a memory is stored there's a chance (20% by default) that you get reminded 
 
 **Story pop-ups** (place returns, deaths, runs, gear, campfires, and toast-style reminders): drag to move; the spot is saved for the account. Click to dismiss. Hover the pop-up for a reminder. Reset with `/mem toast reset` or Options → **Reset pop-up position**. Try a sample with `/mem toast`.
 
-Memories also show in NPC, player and item tooltips.
+Memories also show in NPC, player and item tooltips (with first/last location when known).
+
+## Journal
+
+Open with `/mem`, the minimap button (left-click), or the AddOns compartment.
+
+| Tab | |
+|---|---|
+| **Zones / NPCs / Items / Players / Deaths** | Searchable lists. NPC lines show first/last **location**. Sort: Most / Recent / A–Z. |
+| **Levels / Moments** | Level history and your moment labels. |
+| **Here** | Summary for the current place (visits, deaths, camps, fights/talks/quests/business in that **zone**), then a first/last timeline. Type a place in the search box (e.g. `Westfall` or `Goldshire, Elwynn Forest`) to open another place. |
+| **Stats** | Account-style totals and favorites (most visited, most fought, most looted, flights, emotes, spending, …). |
+
+The journal **Settings** button opens the settings window (same as right-clicking the minimap button).
 
 ## Commands
 
 | Command | |
 |---|---|
-| `/mem` | Open the journal: Zones, NPCs, Items, Players, Deaths, Levels, Moments, Here, Stats |
+| `/mem` | Open the journal |
+| `/mem journal` | Same as `/mem` |
 | `/mem here` | Everything that happened in this place |
-| `/mem stats` | Deaths, places discovered, most visited place, most deaths, most grouped with... |
+| `/mem here Westfall` | The same for a named place |
+| `/mem stats` | Totals and favorites in chat |
 | `/mem moment "Leveling with Sam"` | Set this character's moment (alias: `addm`) |
 | `/mem moment` | Show this character's moment (alias: `getm`) |
 | `/mem moment off` | Stop attaching a moment on this character |
-| `/mem options` | Options panel (also under Options > AddOns) |
+| `/mem options` | Settings window (also journal → Settings, or Options > AddOns) |
 | `/mem settings` | List all settings |
 | `/mem set <key> <value>` / `/mem get <key>` | Change or read a setting |
 | `/mem status` | Version, the Forever build, and which memory types are active on this client |
 | `/mem toast` | Show a sample pop-up (drag to move, click to dismiss) |
 | `/mem toast reset` | Put the pop-up back at the top of the screen |
+| `/mem buffs` | List your buffs (useful for camp feature names) |
+| `/mem help` | Command list |
 
-`/memoryforever` works as well. The minimap button opens the journal on left-click and the options on right-click, and you can drag it to move it.
+`/memoryforever` works as well. The minimap button opens the journal on left-click and settings on right-click; drag it around the minimap to move it.
 
 ### Moments
 
@@ -79,6 +98,8 @@ A moment is a label that gets attached to every memory you record while it's the
 > *The first time I looted a Linen Cloth was 41 days ago ~playing in a motel while the apartment is ready~*
 
 ### Settings
+
+Settings open in a dedicated window (Display, Reminders, Screenshots, Interface), matching the journal style. You can also use slash commands:
 
 | Key | Default | |
 |---|---|---|
@@ -96,6 +117,12 @@ A moment is a label that gets attached to every memory you record while it's the
 | `debug` | `off` | |
 
 The original addon's keys (`memory.printChance`, `memory.showInTooltips`, ...) still work.
+
+### Place tallies (from 2.0.0-beta.3)
+
+NPC talk, fight, quest, and business are still stored as one global total per NPC. New events also increment a **per-zone** count. That is what powers the Fought / Talked to / Quests / Business lines on Here.
+
+Memories recorded before this version only have first/last location. Here lists those under a muted **Seen here (first/last only)** line until you interact with that NPC again in that zone.
 
 ## WoW: Forever limitations
 
@@ -120,6 +147,7 @@ That line is the smoke. After it:
 - Buy or repair from a vendor
 - Fight one mob you have targeted
 - Die once, and confirm it counted once
+- `/mem here` — place summary still opens
 
 Memories are written to `MemoryForeverDB`, and a second copy is kept in `MemoryForeverDB_Backup`. If a character or a count is missing the next time the file loads, it is put back. A schema update that errors leaves the saved data on the previous schema. A level that was already recorded is not replaced when the level-up event fires again.
 
@@ -129,7 +157,7 @@ An interface newer than 16001 can mark the addon out of date in the addon list. 
 
 1. Download the release and extract it so the folder is named `MemoryForever`.
 2. Put it in your Forever AddOns folder: `World of Warcraft/_forever_/Interface/AddOns/`.
-3. Log in. You should see `Memory Forever: 2.0.0-beta.2 loaded` in chat.
+3. Log in. You should see `Memory Forever: 2.0.0-beta.3 loaded` in chat.
 
 ### Bringing memories from the original Memory addon
 
@@ -171,19 +199,22 @@ Install with BugGrabber and BugSack enabled, then:
 - [ ] `/reload`: no errors, memories still there
 - [ ] Existing SavedVariables (second login)
 - [ ] Walk between subzones: visits counted, return pop-up on a second visit; drag the pop-up, `/reload`, confirm it stayed
-- [ ] Talk to an NPC, pick up and turn in a quest, buy, sell and repair: NPC tooltip shows Talked, Quests turned in, Business
-- [ ] Open-world combat: "Fought" on the NPC's tooltip
+- [ ] Talk to an NPC, pick up and turn in a quest, buy, sell and repair: NPC tooltip shows Talked, Quests turned in, Business, and Where
+- [ ] Open-world combat: "Fought" on the NPC's tooltip; `/mem here` lists Fought for this zone
+- [ ] `/mem here Westfall` (or another known zone) opens that place's summary
+- [ ] Journal Here search: type a place name
 - [ ] Loot in the open world, then hover the item
 - [ ] Group with someone (`/mem journal` → Players)
 - [ ] Dungeon (restricted content): no errors, zone visit recorded, loot recorded after closing the loot window
 - [ ] Die and run back: per-place death count, pop-up on a second death there
 - [ ] Level up: screenshot taken, Levels tab
+- [ ] Emote once (`/wave`); `/mem stats` can show Emotes used after enough activity
 - [ ] Relog
-- [ ] Options panel under Options > AddOns, minimap button, journal tabs, search and sort
+- [ ] Settings window (minimap right-click or journal Settings), minimap button, journal tabs, search and sort
 
 ### Packaging
 
-`.pkgmeta` is set up for the CurseForge/BigWigs packager. Releases follow semver starting at `2.0.0`. See [CHANGELOG.md](CHANGELOG.md).
+`.pkgmeta` is set up for the CurseForge/BigWigs packager (`package-as: MemoryForever`). Releases follow semver starting at `2.0.0`. See [CHANGELOG.md](CHANGELOG.md). Gallery images for CurseForge live under `resources/img/project/` (not shipped in the zip).
 
 ## License
 

@@ -95,6 +95,8 @@ describe('Legacy milestones', function()
     ctl.professions[1].rank = 150
     ctl.event('SKILL_LINES_CHANGED')
     H.contains(ctl.chatText(), 'Alchemy reached 150. That is a Legacy milestone for a crafting profession.')
+    H.eq(ctl.char().misc.professions.Alchemy.skill.x, 1)
+    H.contains(ctl.ns.Queries.statsLines(), 'Profession milestones')
     ctl.professions[1].rank = 160
     ctl.event('SKILL_LINES_CHANGED')
     local _, n = ctl.chatText():gsub('Alchemy reached', '')
@@ -214,6 +216,8 @@ describe('New people', function()
     ctl.event('GROUP_ROSTER_UPDATE')
     ctl.event('GROUP_ROSTER_UPDATE')
     H.contains(ctl.chatText(), 'This is the first Skyborne you have grouped with.')
+    H.eq(ctl.ns.Queries.stats().faces >= 1, true)
+    H.contains(ctl.ns.Queries.statsLines(), 'Unusual faces met')
     local _, n = ctl.chatText():gsub('first Skyborne', '')
     H.eq(n, 1)
 

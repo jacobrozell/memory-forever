@@ -2,6 +2,19 @@
 
 All notable changes to Memory Forever, by Jacob Rozell. Releases follow [semver](https://semver.org/). History from Adriano Castro's Memory, through 1.6.0, is in the `upstream-1.6.0` tag and earlier tags.
 
+## [2.0.0-beta.3] - 2026-12-01
+
+### Added
+- Slash emotes (`/wave`, `/dance`, …), custom `/emote` lines, and emotes aimed at you are remembered.
+- Flight paths and copper spent at vendors are remembered.
+- Profession Legacy milestones are stored (not only announced).
+- Stats cover logins, runs, campfires, flights, first-time equips, moments, vendor spending, profession milestones, most talked-to / fought / looted, favorite emote, and most emoted-by.
+- Stats also derive time in places, longest stay, most quested place, most-run instance, camp features/companions, unusual faces, distinct emotes/professions/instances, quest and vendor NPC counts, days remembering, level span on memories, and busiest moment.
+- NPC talk, fight, quest, and business counts are also stored per zone. Here summaries list local fights/talks/quests; `/mem here Westfall` and the journal Here search open a named place. Journal NPC lines and tooltips show first/last location.
+
+### Changed
+- Settings open in a dedicated window (Display, Reminders, Screenshots, Interface), matching the journal panel. Right-click the minimap button, use the journal Settings button, `/mem options`, or Options > AddOns.
+
 ## [2.0.0-beta.2] - 2026-11-30
 
 ### Added

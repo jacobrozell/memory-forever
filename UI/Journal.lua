@@ -26,14 +26,20 @@ local function refresh()
   scroll:SetVerticalScroll(0)
 
   local listTab = Journal.tab ~= 'stats' and Journal.tab ~= 'here' and Journal.tab ~= 'levels' and Journal.tab ~= 'moments'
+  local searchTab = listTab or Journal.tab == 'here'
   local countLabel = ''
   if listTab then countLabel = total == 1 and '1 memory.' or (total .. ' memories.') end
   summary:SetText(countLabel)
-  searchBox:SetShown(listTab)
+  searchBox:SetShown(searchTab)
   if searchHint then
     local empty = (searchBox:GetText() or '') == ''
     local focused = searchBox.HasFocus and searchBox:HasFocus()
-    searchHint:SetShown(listTab and empty and not focused)
+    searchHint:SetShown(searchTab and empty and not focused)
+    if Journal.tab == 'here' then
+      searchHint:SetText('Place (e.g. Westfall)')
+    else
+      searchHint:SetText('Search')
+    end
   end
   sortButton:SetShown(listTab)
   sortButton:SetText('Sort: ' .. ns.Queries.SORT_LABELS[Journal.sort])
@@ -73,6 +79,15 @@ local function build()
 
   local close = CreateFrame('Button', nil, frame, 'UIPanelCloseButton')
   close:SetPoint('TOPRIGHT', frame, 'TOPRIGHT', -6, -6)
+
+  local settings = CreateFrame('Button', nil, frame, 'UIPanelButtonTemplate')
+  settings:SetSize(72, 22)
+  settings:SetPoint('TOPRIGHT', close, 'TOPLEFT', -4, -6)
+  settings:SetText('Settings')
+  settings:SetScript('OnClick', function()
+    frame:Hide()
+    ns.Options.open()
+  end)
 
   local columns, buttonWidth, buttonHeight, gap = 5, 112, 22, 6
   local tabs = ns.Queries.TABS

@@ -85,11 +85,27 @@ ns.Trackers.register('npcs', {
 
     on('MERCHANT_SHOW', function()
       Npcs.merchant = Npcs.current()
+      Npcs.merchantMoney = tonumber(ns.Safe.api('GetMoney'))
       recordInteraction(Npcs.merchant, 'talk', true)
     end)
-    on('MERCHANT_CLOSED', function() Npcs.merchant = nil end)
+    on('MERCHANT_CLOSED', function()
+      Npcs.merchant = nil
+      Npcs.merchantMoney = nil
+    end)
     on('PLAYER_MONEY', function()
-      if Npcs.merchant then recordInteraction(Npcs.merchant, 'business', true) end
+      if not Npcs.merchant then return end
+      recordInteraction(Npcs.merchant, 'business', true)
+      local money = tonumber(ns.Safe.api('GetMoney'))
+      if money and Npcs.merchantMoney and money < Npcs.merchantMoney then
+        local spent = Npcs.merchantMoney - money
+        if spent > 0 then
+          ns.record({
+            category = 'misc', path = { 'vendors' }, interaction = 'spend', x = spent, quiet = true,
+            verbs = { past = 'spent', present = 'spend', subject = 'copper at vendors' },
+          })
+        end
+      end
+      if money then Npcs.merchantMoney = money end
     end)
   end,
 })
