@@ -25,8 +25,7 @@ If you want to support me: https://buymeacoffee.com/jacobrozelq?status=1
 | Branch | What it is |
 |---|---|
 | **`beta-build`** | Current Memory Forever. Forever-only memories, the blank-realm fix, journal/stats polish, and everything after the first port. **Use this.** |
-| **`alpha-port`** | Frozen first Forever port of Adriano's Memory 1.6.0 (`2.0.0-alpha.1`). No later Memory Forever features. Kept for history and comparison. |
-| `main` | Upstream pause notice from the original Memory repo. Not the Forever addon. |
+| **`alpha-port`** / **`main`** | Same commit: frozen first Forever port of Adriano's Memory 1.6.0 (`2.0.0-alpha.1`). No later Memory Forever features. |
 
 ## What it remembers
 
