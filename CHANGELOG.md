@@ -4,6 +4,9 @@ All notable changes to Memory Forever, by Jacob Rozell. Releases follow [semver]
 
 ## [2.0.0-beta.2] - 2026-11-30
 
+### Added
+- Story pop-ups can be dragged; the position is saved. Click still dismisses. `/mem toast reset` or Options → Reset pop-up position puts it back at the top.
+
 ### Fixed
 - Memories work again after Forever's 2026-11-20 hotfix that blanks `GetRealmName()`. Characters are found by GUID under the realm key they already have, or under `Forever` when they are new. `/mem` prints and reminders come back.
 - A Memory 1.x string level key (`"11"`) is folded into the numeric key, so the journal does not list the same level twice.

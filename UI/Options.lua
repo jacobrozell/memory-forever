@@ -113,6 +113,15 @@ local function build()
   journal:SetText('Open journal')
   journal:SetScript('OnClick', function() ns.Journal.open() end)
 
+  local resetToast = CreateFrame('Button', nil, panel, 'UIPanelButtonTemplate')
+  resetToast:SetSize(160, 24)
+  resetToast:SetPoint('LEFT', journal, 'RIGHT', 8, 0)
+  resetToast:SetText('Reset pop-up position')
+  resetToast:SetScript('OnClick', function()
+    ns.Toast.resetPosition()
+    ns.print('Pop-up position reset. Drag a pop-up to move it again.')
+  end)
+
   panel:SetScript('OnShow', function()
     for _, refresh in ipairs(refreshers) do refresh() end
   end)

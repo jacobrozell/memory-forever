@@ -165,8 +165,26 @@ function M.newClient(options)
   function methods:GetWidth() return self._width end
   function methods:GetHeight() return self._height end
   function methods:GetStringHeight() return 14 end
+  function methods:GetLeft() return self._left or 0 end
+  function methods:GetBottom() return self._bottom or 0 end
   function methods:GetCenter() return 500, 400 end
   function methods:GetEffectiveScale() return 1 end
+  function methods:StartMoving() self._moving = true end
+  function methods:StopMovingOrSizing() self._moving = false end
+  function methods:RegisterForDrag() end
+  function methods:SetMovable() end
+  function methods:EnableMouse() end
+  function methods:ClearAllPoints() self._point = nil end
+  function methods:SetPoint(point, relativeTo, relativePoint, x, y)
+    self._point = { point, relativeTo, relativePoint, x, y }
+    if point == 'TOP' and relativePoint == 'TOP' and type(x) == 'number' and type(y) == 'number' then
+      local parent = relativeTo or env.UIParent
+      local pw = (parent and parent.GetWidth and parent:GetWidth()) or 1000
+      local ph = (parent and parent.GetHeight and parent:GetHeight()) or 700
+      self._left = (pw / 2) + x - (self._width or 0) / 2
+      self._bottom = ph + y - (self._height or 0)
+    end
+  end
   function methods:SetChecked(value) self._checked = value end
   function methods:GetChecked() return self._checked end
   function methods:AddLine(text) table.insert(self._lines, text) end
@@ -348,6 +366,8 @@ function M.newClient(options)
     return frame
   end
   env.UIParent = newObject('Frame', 'UIParent')
+  env.UIParent._width = 1000
+  env.UIParent._height = 700
   env.Minimap = newObject('Frame', 'Minimap')
   env.Minimap._width = 140
   env.GameTooltip = newObject('GameTooltip', 'GameTooltip')

@@ -219,4 +219,24 @@ describe('UI', function()
     H.falsy(ctl.ns.Toast.isShown())
     H.noErrors(ctl)
   end)
+
+  it('saves the toast position when dragged, and resets it', function()
+    local ctl = WoW.start()
+    ctl.ns.Toast.show('Goldshire', 'Hello')
+    local toast = ctl.env.MemoryForeverToast
+    H.truthy(toast)
+    toast._scripts.OnDragStart(toast)
+    toast._left = 100
+    toast._bottom = 400
+    toast._width = 420
+    toast._height = 64
+    toast._scripts.OnDragStop(toast)
+    ctl.runTimers()
+    H.eq(ctl.ns.Settings.get('toastOffsetX'), 100 + 210 - 500)
+    H.eq(ctl.ns.Settings.get('toastOffsetY'), 400 + 64 - 700)
+    ctl.slash('toast reset')
+    H.eq(ctl.ns.Settings.get('toastOffsetX'), 0)
+    H.eq(ctl.ns.Settings.get('toastOffsetY'), -150)
+    H.noErrors(ctl)
+  end)
 end)

@@ -65,7 +65,8 @@ Memories also show in NPC, player and item tooltips.
 | `/mem settings` | List all settings |
 | `/mem set <key> <value>` / `/mem get <key>` | Change or read a setting |
 | `/mem status` | Version, the Forever build, and which memory types are active on this client |
-| `/mem toast` | Show a sample pop-up |
+| `/mem toast` | Show a sample pop-up (drag to move, click to dismiss) |
+| `/mem toast reset` | Put the pop-up back at the top of the screen |
 
 `/memoryforever` works as well. The minimap button opens the journal on left-click and the options on right-click, and you can drag it to move it.
 

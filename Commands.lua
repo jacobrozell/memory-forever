@@ -56,7 +56,8 @@ local HELP = {
   { 'set <key> <value>', 'Change a setting.' },
   { 'get <key>', 'Show a setting.' },
   { 'status', 'Version, client build, and which memory types are on.' },
-  { 'toast', 'Show a sample pop-up.' },
+  { 'toast', 'Show a sample pop-up. Drag it to move; click to dismiss.' },
+  { 'toast reset', 'Put the pop-up back at the top of the screen.' },
   { 'buffs', 'List your buffs, to check camp feature names.' },
 }
 
@@ -191,7 +192,12 @@ handlers.buffs = function()
   ns.print('Buffs: ' .. table.concat(names, ', ') .. '.')
 end
 
-handlers.toast = function()
+handlers.toast = function(tokens)
+  if tokens[2] and string.lower(tokens[2]) == 'reset' then
+    ns.Toast.resetPosition()
+    ns.print('Pop-up position reset. Drag a pop-up to move it again.')
+    return
+  end
   ns.Toast.show('Goldshire', "You've been here 7 times. Your first visit was at level 10. Your last visit was 3 days ago. You have spent 2 hours here. You have turned in 4 quests here. You have died here 2 times.")
 end
 
