@@ -107,6 +107,7 @@ end
 
 ns.Trackers.register('loot', {
   label = 'Looted items',
+  events = { 'CHAT_MSG_LOOT', 'LOOT_OPENED', 'LOOT_CLOSED' },
   setup = function(on)
     on('CHAT_MSG_LOOT', Loot.onChat)
     on('LOOT_OPENED', Loot.onWindowOpen)

@@ -235,7 +235,8 @@ function Queries.stats()
   local stats = {
     deaths = Repository.get('misc', { 'others' }, 'die').x,
     zones = 0, subzones = 0, areas = 0, npcs = 0, fights = 0, talks = 0, quests = 0,
-    business = 0, itemKinds = 0, itemsLooted = 0, players = 0, levels = #Repository.levels(),
+    business = 0, achievements = 0, itemKinds = 0, itemsLooted = 0, players = 0,
+    levels = #Repository.levels(),
   }
   local mostVisited, deadliest, mostGrouped
   local zoneNames = {}
@@ -282,6 +283,11 @@ function Queries.stats()
     end
   end)
   for _ in pairs(people) do stats.players = stats.players + 1 end
+  Repository.walk('misc', function(memory)
+    if memory.interaction == 'earn' and memory.path[1] == 'achievements' then
+      stats.achievements = stats.achievements + 1
+    end
+  end)
 
   if mostVisited then
     local label
@@ -323,6 +329,7 @@ function Queries.statsLines()
   add('Players grouped with', s.players)
   if s.mostGrouped then add('Most grouped with', s.mostGrouped.label .. ' (' .. s.mostGrouped.x .. ')') end
   add('Levels remembered', s.levels)
+  if s.achievements and s.achievements > 0 then add('Achievements', s.achievements) end
   return lines
 end
 

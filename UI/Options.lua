@@ -74,6 +74,15 @@ local function build()
   local cooldown = addStepper(places, -8, 'placeToastCooldown', 'Same place pop-up cooldown (minutes)', 5, false)
   local levelShot = addCheckbox(cooldown, -12, 'screenshotOnLevelUp', 'Screenshot on level up')
   local achievementShot = addCheckbox(levelShot, -4, 'screenshotOnAchievement', 'Screenshot on achievement')
+  table.insert(refreshers, function()
+    local on = ns.Trackers and ns.Trackers.status and ns.Trackers.status.achievements == 'on'
+    if achievementShot.SetEnabled then
+      achievementShot:SetEnabled(on and true or false)
+    elseif achievementShot.Enable and achievementShot.Disable then
+      if on then achievementShot:Enable() else achievementShot:Disable() end
+    end
+    if not on then achievementShot:SetChecked(false) end
+  end)
   local minimap = addCheckbox(achievementShot, -4, 'minimapButton', 'Show minimap button', function() ns.MinimapButton.update() end)
 
   local styleLabel = panel:CreateFontString(nil, 'OVERLAY', 'GameFontHighlight')

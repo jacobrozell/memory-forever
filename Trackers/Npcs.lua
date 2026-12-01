@@ -15,7 +15,6 @@ local _, ns = ...
 
 local Safe = ns.Safe
 local DEDUPE = 600
-local QUEST_WINDOW = 15
 
 local Npcs = { recent = {} }
 ns.Npcs = Npcs
@@ -63,6 +62,10 @@ end
 ns.Trackers.register('npcs', {
   label = 'NPC interactions (talk, business, quests)',
   apis = { 'UnitGUID', 'UnitName' },
+  events = {
+    'GOSSIP_SHOW', 'QUEST_GREETING', 'QUEST_DETAIL', 'QUEST_PROGRESS', 'QUEST_COMPLETE',
+    'QUEST_TURNED_IN', 'MERCHANT_SHOW', 'MERCHANT_CLOSED', 'PLAYER_MONEY',
+  },
   setup = function(on)
     local function talk() recordInteraction(Npcs.current(), 'talk', true) end
     for _, event in ipairs({ 'GOSSIP_SHOW', 'QUEST_GREETING', 'QUEST_DETAIL', 'QUEST_PROGRESS', 'QUEST_COMPLETE' }) do
@@ -70,11 +73,11 @@ ns.Trackers.register('npcs', {
     end
 
     on('QUEST_COMPLETE', function()
+      -- keep this NPC until QUEST_TURNED_IN; reward windows often take longer than 15s
       Npcs.questNpc = Npcs.current()
-      Npcs.questNpcTime = ns.Events.now()
     end)
     on('QUEST_TURNED_IN', function()
-      if Npcs.questNpc and ns.Events.now() - (Npcs.questNpcTime or 0) <= QUEST_WINDOW then
+      if Npcs.questNpc then
         recordInteraction(Npcs.questNpc, 'quest', false)
       end
       Npcs.questNpc = nil

@@ -10,12 +10,15 @@ All notable changes to Memory Forever, by Jacob Rozell. Releases follow [semver]
 - `/mem here` lists per-place death events on the timeline, not only in the summary line.
 - `Zones discovered` counts a zone that only has subzone visits (Memory 1.x imports).
 - Chat says when a legacy Memory import is skipped because memories are already saved.
+- Quest turn-ins still count after a long reward window (no 15-second cutoff).
+- Loot and NPC trackers declare their events, so `/mem status` turns them off if the client cannot register them.
 
 ### Changed
 - Checked on Forever build 71139 (was 70009). Ships `MemoryForever_Forever.toc` alongside the Camelot TOC.
 - Screenshots prefer `RaidWarningUtil.AddMessage` and wait 2 seconds so the caption is in the shot.
 - `/mem journal` opens the journal like bare `/mem`, and help lists it.
-- Stats include business visits and can name a zone-level most-visited place.
+- Stats include business visits, achievements, and can name a zone-level most-visited place.
+- Achievement screenshot option is disabled when the achievements tracker is off.
 - README notes that memories are one account-wide plain-text SavedVariables file.
 
 ### Tested
